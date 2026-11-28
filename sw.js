@@ -1,11 +1,7 @@
 /* EV Range Lab — service worker: guarda la aplicación para usarla sin conexión. */
-const CACHE = 'evrl-v1.1.0';
-const ARCHIVOS = [
-  './', 'index.html', 'manifest.webmanifest', 'css/estilos.css',
-  'js/datos.js', 'js/motor.js', 'js/experimentos.js', 'js/exportar.js', 'js/graficos.js', 'js/coche.js', 'js/app.js',
-  'tests/pruebas.js', 'tests/index.html',
-  'icons/icono.svg', 'icons/icono-192.png', 'icons/icono-512.png', 'icons/icono-maskable-512.png'
-];
+const CACHE = 'evrl-v1.1.0-plano';
+const ARCHIVOS = ['./', 'index.html', 'manifest.webmanifest', 'icono.svg', 'icono-192.png', 'icono-512.png', 'icono-maskable-512.png'];
+
 self.addEventListener('install', function (e) {
   e.waitUntil(caches.open(CACHE).then(function (c) { return c.addAll(ARCHIVOS); }).then(function () { return self.skipWaiting(); }));
 });
