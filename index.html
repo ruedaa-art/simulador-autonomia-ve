@@ -1,0 +1,10 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>EV Range Lab · Pruebas del motor</title><link rel="icon" href="../icons/icono.svg" type="image/svg+xml"><link rel="stylesheet" href="../css/estilos.css"></head>
+<body><main><div class="tarjeta"><h2>EV Range Lab · pruebas numéricas del motor</h2><div id="r" class="vacio">Ejecutando…</div></div></main>
+<script src="../js/datos.js"></script><script src="../js/motor.js"></script><script src="../js/experimentos.js"></script><script src="../js/exportar.js"></script><script src="pruebas.js"></script>
+<script>
+(function(){var res=EVRL.pruebas.ejecutarTodas(),ok=res.filter(function(r){return r.ok}).length,h='<div class="aviso '+(ok===res.length?'ok':'error')+'">'+ok+' de '+res.length+' pruebas superadas · modelo v'+EVRL.datos.VERSION_MODELO+'</div>';
+res.forEach(function(r){h+='<div class="prueba"><b class="'+(r.ok?'ok':'ko')+'">'+(r.ok?'✔':'✘')+'</b> ['+r.grupo+'] '+r.nombre+'<ul>'+r.detalle.map(function(d){return '<li>'+d+'</li>'}).join('')+'</ul></div>'});
+var e=document.getElementById('r');e.className='';e.innerHTML=h;})();
+</script></body></html>
